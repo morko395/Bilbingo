@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bilbingo - Europa</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 15px;
+            max-width: 600px;
+            margin: 20px auto;
+        }
+        .car-card {
+            background-color: white;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 20px 10px;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .car-card:active {
+            transform: scale(0.95);
+        }
+        /* När man klickat på ett bilmärke */
+        .car-card.checked {
+            background-color: #4CAF50;
+            color: white;
+            border-color: #388E3C;
+            text-decoration: line-through;
+            position: relative;
+        }
+        .car-card.checked::after {
+            content: " ✓";
+        }
+        button {
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover {
+            background-color: #0b7dda;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🇪🇺 Bilbingo 🚗</h1>
+    <p>Klicka på de bilmärken du ser på vägen!</p>
+
+    <div class="grid" id="bingoGrid"></div>
+
+    <button onclick="resetBingo()">Nollställ spelet</button>
+
+    <script>
+        // Lista med vanliga bilmärken i Europa
+        const carBrands = [
+            "Volvo", "Volkswagen", "BMW", "Audi", "Mercedes", 
+            "Saab", "Ford", "Toyota", "Kia", "Hyundai", 
+            "Peugeot", "Renault", "Citroën", "Fiat", "Skoda", 
+            "Seat", "Opel", "Tesla", "Nissan", "Honda"
+        ];
+
+        const grid = document.getElementById('bingoGrid');
+
+        // Funktion för att starta spelet och skapa knapparna
+        function initBingo() {
+            grid.innerHTML = "";
+            // Sortera i bokstavsordning (eller ta bort .sort() för slumpad ordning)
+            carBrands.sort().forEach(brand => {
+                const card = document.createElement('div');
+                card.className = 'car-card';
+                card.innerText = brand;
+                
+                // Lägg till klick-funktion
+                card.addEventListener('click', function() {
+                    this.classList.toggle('checked');
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Funktion för att starta om
+        function resetBingo() {
+            const cards = document.querySelectorAll('.car-card');
+            cards.forEach(card => card.classList.remove('checked'));
+        }
+
+        // Starta direkt när sidan laddas
+        initBingo();
+    </script>
+
+</body>
+</html>
+
